@@ -1,6 +1,5 @@
 
 import SwiftUI
-import MapKit
 
 struct ContentView: View {
     var body: some View {
@@ -209,59 +208,6 @@ struct MeetupView: View {
             .padding(.bottom, 16)
         }
         .scrollEdgeEffectStyle(.soft, for: .top)
-    }
-}
-
-struct MapView: View {
-    @State private var cameraPosition: MapCameraPosition = .region(
-        MKCoordinateRegion(
-            center: CLLocationCoordinate2D(
-                latitude: 13.7466,
-                longitude: 100.5393
-            ),
-            span: MKCoordinateSpan(
-                latitudeDelta: 0.04,
-                longitudeDelta: 0.04
-            )
-        )
-    )
-
-    var body: some View {
-        Map(position: $cameraPosition) {
-            Marker(
-                "Apple Central World",
-                coordinate: CLLocationCoordinate2D(
-                    latitude: 13.7466,
-                    longitude: 100.5393
-                )
-            )
-        }
-        .safeAreaBar(edge: .top) {
-            HStack(alignment: .top) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("On My Map")
-                        .font(.system(size: 34, weight: .bold))
-
-                    HStack(spacing: 4) {
-                        Circle()
-                            .fill(Color.accentColor)
-                            .frame(width: 7, height: 7)
-
-                        Text("11 new activities on your map")
-                            .font(.system(size: 14, weight: .medium))
-                    }
-                }
-
-                Spacer()
-
-                CircleGlassButton(size: 48, iconSize: 24) {
-                    print("Button pressed")
-                }
-            }
-            .padding(.horizontal, 20)
-            .padding(.top, 12)
-            .padding(.bottom, 16)
-        }
     }
 }
 
