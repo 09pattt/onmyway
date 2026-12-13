@@ -1,5 +1,6 @@
 
 import SwiftUI
+import MapKit
 
 struct ContentView: View {
     var body: some View {
@@ -212,35 +213,48 @@ struct MeetupView: View {
 }
 
 struct MapView: View {
+    @State private var cameraPosition: MapCameraPosition = .region(
+        MKCoordinateRegion(
+            center: CLLocationCoordinate2D(
+                latitude: 13.7466,
+                longitude: 100.5393
+            ),
+            span: MKCoordinateSpan(
+                latitudeDelta: 0.04,
+                longitudeDelta: 0.04
+            )
+        )
+    )
+
     var body: some View {
-        ScrollView {
-            Text("Map")
+        Map(position: $cameraPosition) {
+            Marker(
+                "Apple Central World",
+                coordinate: CLLocationCoordinate2D(
+                    latitude: 13.7466,
+                    longitude: 100.5393
+                )
+            )
         }
         .safeAreaBar(edge: .top) {
             HStack(alignment: .top) {
-
                 VStack(alignment: .leading, spacing: 4) {
                     Text("On My Map")
-                        .font(.system(size: 34, weight: .bold, design: .default))
-                        .foregroundStyle(.primary)
+                        .font(.system(size: 34, weight: .bold))
 
-                    HStack(alignment: .center, spacing: 4) {
+                    HStack(spacing: 4) {
                         Circle()
                             .fill(Color.accentColor)
                             .frame(width: 7, height: 7)
 
-                        Text("11 new activity on your map")
+                        Text("11 new activities on your map")
                             .font(.system(size: 14, weight: .medium))
-                            .foregroundStyle(.primary)
                     }
                 }
 
                 Spacer()
 
-                CircleGlassButton(
-                    size: 48,
-                    iconSize: 24
-                ) {
+                CircleGlassButton(size: 48, iconSize: 24) {
                     print("Button pressed")
                 }
             }
@@ -248,7 +262,6 @@ struct MapView: View {
             .padding(.top, 12)
             .padding(.bottom, 16)
         }
-        .scrollEdgeEffectStyle(.soft, for: .top)
     }
 }
 
