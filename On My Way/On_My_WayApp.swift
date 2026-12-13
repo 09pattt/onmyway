@@ -2,7 +2,7 @@
 //  On_My_WayApp.swift
 //  On My Way
 //
-//  Created by พัดพัด on 13/12/26.
+//  Created by Napat Phonpattaranon on 13/12/26.
 //
 
 import SwiftUI
