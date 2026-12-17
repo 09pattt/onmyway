@@ -111,13 +111,7 @@ struct HomeView: View {
 
                     Spacer()
 
-                    CircleGlassButton(
-                        size: 48,
-                        iconSize: 24,
-                        icon: "text.menu"
-                    ) {
-                        print("Home menu button pressed")
-                    }
+                    CircleGlassMenu()
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 12)

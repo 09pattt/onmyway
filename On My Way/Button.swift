@@ -8,9 +8,9 @@
 import SwiftUI
 
 struct CircleGlassButton: View {
-    var size: CGFloat = 48
-    var iconSize: CGFloat = 18
-    var icon: String = "pointer.arrow.rays"
+    var size: CGFloat = circle_size
+    var iconSize: CGFloat = icon_size
+    var icon: String = default_icon
 
     var action: () -> Void = {}
 
