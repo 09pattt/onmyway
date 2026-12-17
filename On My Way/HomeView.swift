@@ -13,7 +13,7 @@ struct HomeView: View {
                 VStack(alignment: .leading, spacing: 24) {
 
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("Good morning.")
+                        Text(greeting_on_time())
                             .font(.title.bold())
                             .foregroundStyle(Color.accentColor)
 
