@@ -5,11 +5,11 @@
 //  Created by พัดพัด on 17/12/26.
 //
 
-
 import SwiftUI
 
 struct CircleGlassMenu: View {
     var size: CGFloat = circle_size
+    var icon: String = "text.menu"
 
     var body: some View {
         Menu {
@@ -31,7 +31,7 @@ struct CircleGlassMenu: View {
                 Label("Settings", systemImage: "gear")
             }
         } label: {
-            Image(systemName: "text.menu")
+            Image(systemName: icon)
                 .font(.system(size: icon_size, weight: .semibold))
                 .foregroundStyle(.primary)
                 .frame(width: size, height: size)

@@ -5,6 +5,7 @@
 //  Created by พัดพัด on 14/12/26.
 //
 import SwiftUI
+import Foundation
 
 struct HomeView: View {
     var body: some View {
@@ -74,17 +75,6 @@ struct HomeView: View {
                     .clipShape(
                         RoundedRectangle(cornerRadius: 20)
                     )
-                    
-                    VStack(spacing: 10) {
-                        ForEach(0..<30) { index in
-                            Text("Person \(index)")
-                                .frame(maxWidth: .infinity)
-                                .padding()
-                                .background(.gray.opacity(0.15))
-                                .clipShape(RoundedRectangle(cornerRadius: 12))
-                        }
-                    }
-                    .padding()
                 }
                 .padding()
             }
@@ -95,7 +85,7 @@ struct HomeView: View {
 
                     VStack(alignment: .leading, spacing: 4) {
                         Text("Home")
-                            .font(.system(size: 34, weight: .bold, design: .default))
+                            .font(.system(size: page_title_size, weight: .bold, design: .default))
                             .foregroundStyle(.primary)
 
                         HStack(alignment: .center, spacing: 4) {
@@ -141,5 +131,20 @@ struct ActionButton: View {
             .clipShape(RoundedRectangle(cornerRadius: 16))
         }
         .buttonStyle(.plain)
+    }
+}
+
+func greeting_on_time() -> String {
+    let hour = Calendar.current.component(.hour, from: Date())
+    
+    switch hour {
+    case 4..<12:
+        return "Good morning"
+    case 12..<18:
+        return "Good afternoon"
+    case 18..<24:
+        return "Good evening"
+    default:
+        return "Hello"
     }
 }

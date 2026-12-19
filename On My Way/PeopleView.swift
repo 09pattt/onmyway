@@ -25,7 +25,7 @@ struct PeopleView: View {
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text("People")
-                        .font(.system(size: 34, weight: .bold, design: .default))
+                        .font(.system(size: page_title_size, weight: .bold, design: .default))
                         .foregroundStyle(.primary)
 
                     HStack(alignment: .center, spacing: 4) {

@@ -42,22 +42,5 @@ struct MapView: View {
             MapUserLocationButton()
             MapCompass()
         }
-        .safeAreaBar(edge: .top) {
-            VStack(alignment: .center, spacing: 4) {
-                Text("On My Map")
-                    .font(.system(size: 24, weight: .bold))
-                    .fontDesign(.rounded)
-
-                HStack(spacing: 4) {
-                    Circle()
-                        .fill(Color.accentColor)
-                        .frame(width: 7, height: 7)
-
-                    Text("11 new activities on your map")
-                        .font(.system(size: 14, weight: .medium))
-                }
-            }
-            .padding(.bottom, 12)
-        }
     }
 }

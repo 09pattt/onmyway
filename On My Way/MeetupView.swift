@@ -16,7 +16,7 @@ struct MeetupView: View {
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Meetup")
-                        .font(.system(size: 34, weight: .bold, design: .default))
+                        .font(.system(size: page_title_size, weight: .bold, design: .default))
                         .foregroundStyle(.primary)
 
                     Text("Next meetup at 16:30 today")

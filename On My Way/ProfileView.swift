@@ -16,7 +16,7 @@ struct ProfileView: View {
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text(username)
-                        .font(.system(size: 34, weight: .bold, design: .default))
+                        .font(.system(size: page_title_size, weight: .bold, design: .default))
                         .foregroundStyle(.primary)
 
                     Text("User's information")
